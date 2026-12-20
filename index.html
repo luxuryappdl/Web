@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>DL Luxury | Moda Urbana, Gorras Originales y Perfumes Árabes</title>
+    <title>DL Luxury | Camisas, Hoodies, Gorras, Perfumes Árabes y Accesorios Biker</title>
     <meta name="description"
         content="Descubre DL Luxury: camisas y hoodies personalizables, gorras originales, perfumes árabes y accesorios biker.">
 
@@ -109,6 +109,12 @@
             color: var(--gold-dark);
         }
 
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
         .btn {
             display: inline-flex;
             justify-content: center;
@@ -150,11 +156,11 @@
 
         /* HERO */
         .hero {
-            padding: 30px 0 65px;
+            padding: 30px 0 40px;
         }
 
         .hero-box {
-            min-height: 510px;
+            min-height: 560px;
             padding: 55px;
             border-radius: 22px;
             display: grid;
@@ -201,23 +207,151 @@
             flex-wrap: wrap;
         }
 
+        /* Chips con todas las categorías */
+        .hero-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 26px;
+        }
+
+        .hero-chips a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            font-size: 13px;
+            color: #eee;
+            border: 1px solid rgba(216, 181, 106, .55);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .06);
+            transition: .25s;
+        }
+
+        .hero-chips a i {
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .hero-chips a:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .hero-chips a:hover i {
+            color: var(--black);
+        }
+
+        /* TARJETA DEL CARRUSEL (imagen vertical 3:4) */
         .hero-card {
             background: rgba(20, 20, 20, .9);
             border: 1px solid var(--gold);
             border-radius: 18px;
-            padding: 20px;
+            padding: 16px;
+            width: 100%;
+            max-width: 330px;
+            justify-self: center;
         }
 
-        .hero-card img {
+        .hero-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .hero-card-top strong {
+            color: var(--gold);
+        }
+
+        .hero-card-top span {
+            color: #bbb;
+        }
+
+        .carousel-frame {
+            position: relative;
             width: 100%;
-            height: 190px;
-            object-fit: cover;
+            aspect-ratio: 3 / 4;
             border-radius: 12px;
-            margin: 12px 0;
+            overflow: hidden;
+            background: #2b2b2b;
+            touch-action: pan-y;
+        }
+
+        .carousel-frame img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: opacity .35s ease;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: rgba(0, 0, 0, .55);
+            color: var(--gold);
+            cursor: pointer;
+            z-index: 2;
+            transition: .25s;
+        }
+
+        .carousel-arrow:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .carousel-arrow.prev {
+            left: 8px;
+        }
+
+        .carousel-arrow.next {
+            right: 8px;
+        }
+
+        .hero-card h3 {
+            margin-top: 14px;
+            font-size: 18px;
         }
 
         .hero-card small {
             color: #ccc;
+            display: block;
+            min-height: 40px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .carousel-dots button {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: transparent;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .carousel-dots button.active {
+            background: var(--gold);
+            width: 24px;
+            border-radius: 10px;
         }
 
         /* SECCIONES */
@@ -305,7 +439,7 @@
         }
 
         .cat-card {
-            min-height: 215px;
+            min-height: 230px;
             padding: 20px;
             background: var(--light);
             border: 1px solid var(--border);
@@ -321,11 +455,28 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
         }
 
+        .cat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
         .cat-num {
             color: var(--gold-dark);
             font-weight: 900;
             font-size: 13px;
-            margin-bottom: 15px;
+        }
+
+        .cat-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--black);
+            color: var(--gold);
+            font-size: 16px;
         }
 
         .cat-card h3 {
@@ -751,7 +902,7 @@
             }
 
             .hero-card {
-                max-width: 350px;
+                max-width: 300px;
             }
 
             .cat-grid {
@@ -814,7 +965,7 @@
                 <a href="#contacto">Contacto</a>
             </nav>
 
-            <div>
+            <div class="nav-actions">
                 <a class="header-phone" href="tel:+50257255468">
                     <i class="fas fa-phone"></i> +502 5725-5468
                 </a>
@@ -832,15 +983,16 @@
             <div class="container">
                 <div class="hero-box">
                     <div>
-                        <span class="pill">Edición Urbana & Biker</span>
+                        <span class="pill">Moda urbana · Perfumes · Biker</span>
 
                         <h1>Viste tu estilo.<br>
                             <span>Marca la diferencia.</span>
                         </h1>
 
                         <p>
-                            Personaliza tus camisas y hoodies, encuentra gorras originales
-                            y descubre perfumes árabes. Expresa tu identidad con DL Luxury.
+                            Camisas y hoodies personalizables, gorras originales,
+                            perfumes árabes y accesorios biker. Todo lo que necesitas
+                            para expresar tu identidad, en un solo lugar: DL Luxury.
                         </p>
 
                         <div class="hero-actions">
@@ -853,22 +1005,50 @@
                                 Explorar tienda
                             </a>
                         </div>
+
+                        <div class="hero-chips">
+                            <a href="#categorias"><i class="fas fa-shirt"></i> Camisas</a>
+                            <a href="#categorias"><i class="fas fa-hat-cowboy-side"></i> Gorras</a>
+                            <a href="#categorias"><i class="fas fa-user-ninja"></i> Hoodies</a>
+                            <a href="#categorias"><i class="fas fa-spray-can-sparkles"></i> Perfumes árabes</a>
+                            <a href="#categorias"><i class="fas fa-motorcycle"></i> Accesorios biker</a>
+                        </div>
                     </div>
 
-                    <aside class="hero-card">
-                        <strong style="color:var(--gold)">DESTACADO</strong>
+                    <!-- CARRUSEL DE IMÁGENES (vertical 3:4) -->
+                    <aside class="hero-card" aria-label="Carrusel de productos destacados">
+                        <div class="hero-card-top">
+                            <strong>DESTACADO</strong>
+                            <span id="heroCarouselCounter">1 / 5</span>
+                        </div>
 
-                        <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=80"
-                            alt="Gorra original">
+                        <div class="carousel-frame" id="heroCarouselFrame">
+                            <img id="heroCarouselImage" src="camisa1.jpeg" alt="Camisas y playeras personalizables"
+                                width="600" height="800">
 
-                        <h3>Gorras originales</h3>
-                        <small>Encuentra tu próximo estilo en DL Luxury.</small>
+                            <button type="button" class="carousel-arrow prev" id="heroPrev"
+                                aria-label="Imagen anterior">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="carousel-arrow next" id="heroNext"
+                                aria-label="Imagen siguiente">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <h3 id="heroCarouselTitle">Camisas y playeras</h3>
+
+                        <small id="heroCarouselDescription">
+                            Personaliza tus prendas y expresa tu estilo.
+                        </small>
+
+                        <div class="carousel-dots" id="heroCarouselDots"></div>
                     </aside>
                 </div>
             </div>
         </section>
 
-        <!-- NOSOTROS -->
+        <!-- NOSOTROS / QUIÉNES SOMOS -->
         <section id="nosotros">
             <div class="container about-grid">
 
@@ -878,14 +1058,15 @@
                 </div>
 
                 <div class="about-copy">
-                    <div class="section-kicker">Quiénes somos</div>
+                    <div class="section-kicker">QUIÉNES SOMOS</div>
 
                     <h2>Identidad propia. Estilo que destaca.</h2>
 
                     <p>
                         En DL Luxury reunimos productos para quienes buscan expresar
-                        su personalidad. Contamos con camisas y hoodies personalizables,
+                        su personalidad: camisas y hoodies personalizables,
                         gorras originales, perfumes árabes y accesorios biker.
+                        Cinco líneas, un mismo estilo.
                     </p>
 
                     <div class="stats">
@@ -915,9 +1096,10 @@
                 <div class="section-head">
                     <div>
                         <div class="section-kicker">Qué ofrecemos</div>
-                        <h2>Nuestras categorías</h2>
+                        <h2>Todo para tu estilo</h2>
                         <p class="section-intro">
-                            Explora nuestras líneas y encuentra lo que representa tu estilo.
+                            Ropa, gorras, perfumes y accesorios. Explora nuestras cinco líneas
+                            y encuentra lo que representa tu personalidad.
                         </p>
                     </div>
 
@@ -931,7 +1113,10 @@
 
                     <a class="cat-card reveal" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
                         rel="noopener">
-                        <div class="cat-num">01</div>
+                        <div class="cat-top">
+                            <span class="cat-num">01</span>
+                            <span class="cat-icon"><i class="fas fa-shirt"></i></span>
+                        </div>
                         <h3>Camisas y playeras</h3>
                         <p>Personaliza tus prendas con diseños que reflejen tu identidad.</p>
                         <span class="category-cta">Ver colección ↗</span>
@@ -939,7 +1124,10 @@
 
                     <a class="cat-card reveal" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
                         rel="noopener">
-                        <div class="cat-num">02</div>
+                        <div class="cat-top">
+                            <span class="cat-num">02</span>
+                            <span class="cat-icon"><i class="fas fa-hat-cowboy-side"></i></span>
+                        </div>
                         <h3>Gorras originales</h3>
                         <p>Modelos originales para complementar tu outfit.</p>
                         <span class="category-cta">Ver colección ↗</span>
@@ -947,7 +1135,10 @@
 
                     <a class="cat-card reveal" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
                         rel="noopener">
-                        <div class="cat-num">03</div>
+                        <div class="cat-top">
+                            <span class="cat-num">03</span>
+                            <span class="cat-icon"><i class="fas fa-user-ninja"></i></span>
+                        </div>
                         <h3>Hoodies</h3>
                         <p>Personaliza tus hoodies y crea un estilo propio.</p>
                         <span class="category-cta">Ver colección ↗</span>
@@ -955,7 +1146,10 @@
 
                     <a class="cat-card reveal" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
                         rel="noopener">
-                        <div class="cat-num">04</div>
+                        <div class="cat-top">
+                            <span class="cat-num">04</span>
+                            <span class="cat-icon"><i class="fas fa-spray-can-sparkles"></i></span>
+                        </div>
                         <h3>Perfumes árabes</h3>
                         <p>Fragancias con personalidad y carácter.</p>
                         <span class="category-cta">Ver colección ↗</span>
@@ -963,7 +1157,10 @@
 
                     <a class="cat-card reveal" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
                         rel="noopener">
-                        <div class="cat-num">05</div>
+                        <div class="cat-top">
+                            <span class="cat-num">05</span>
+                            <span class="cat-icon"><i class="fas fa-motorcycle"></i></span>
+                        </div>
                         <h3>Accesorios biker</h3>
                         <p>Complementos para quienes viven el estilo sobre ruedas.</p>
                         <span class="category-cta">Ver colección ↗</span>
@@ -1004,11 +1201,12 @@
 
                     <div class="accordion-item">
                         <button class="accordion-btn" type="button">
-                            <span>03. Perfumería</span>
+                            <span>03. Variedad de productos</span>
                             <span>+</span>
                         </button>
                         <div class="accordion-panel">
-                            Descubre nuestra selección de perfumes árabes.
+                            Ropa, gorras, perfumes árabes y accesorios biker: encuentra
+                            todo tu estilo en un solo lugar.
                         </div>
                     </div>
 
@@ -1074,6 +1272,14 @@
                 <div class="faq-grid">
 
                     <details class="faq-item">
+                        <summary>¿Qué productos venden?</summary>
+                        <p>
+                            Camisas y hoodies personalizables, gorras originales,
+                            perfumes árabes y accesorios biker.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
                         <summary>¿Puedo personalizar camisas y hoodies?</summary>
                         <p>
                             ¡Sí! Puedes consultar con nosotros las opciones de
@@ -1090,18 +1296,11 @@
                     </details>
 
                     <details class="faq-item">
-                        <summary>¿Qué tipo de perfumes ofrecen?</summary>
-                        <p>
-                            Contamos con perfumes árabes. Consulta por WhatsApp
-                            las fragancias disponibles.
-                        </p>
-                    </details>
-
-                    <details class="faq-item">
                         <summary>¿Dónde puedo comprar?</summary>
                         <p>
                             Puedes ingresar a nuestra tienda online y explorar
-                            los productos disponibles.
+                            los productos disponibles. Para perfumes, accesorios u otras
+                            consultas, escríbenos por WhatsApp.
                         </p>
                     </details>
 
@@ -1120,7 +1319,8 @@
 
                     <p>
                         ¿Quieres personalizar una camisa o hoodie? ¿Buscas una gorra
-                        original o un perfume árabe? Escríbenos y te ayudaremos.
+                        original, un perfume árabe o un accesorio biker?
+                        Escríbenos y te ayudaremos.
                     </p>
 
                     <p class="contact-phone">
@@ -1312,7 +1512,7 @@
                 author: "DL Luxury · Personalización"
             },
             {
-                text: "Encuentra gorras originales y perfumes árabes para complementar tu estilo.",
+                text: "Encuentra gorras originales, perfumes árabes y accesorios biker para complementar tu estilo.",
                 author: "DL Luxury · Colecciones"
             }
         ];
@@ -1418,7 +1618,6 @@
             document.getElementById("formStatus").textContent =
                 "Abriendo WhatsApp para que puedas enviar tu consulta.";
 
-            // Abrir WhatsApp desde el envío del formulario.
             window.location.href = url;
         });
 
@@ -1429,12 +1628,152 @@
             backToTop.classList.toggle("visible", window.scrollY > 500);
         }, { passive: true });
 
-        backToTop.addEventListener("click", () => {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
+        // ==========================================
+        // CARRUSEL DL LUXURY (imágenes verticales 3:4)
+        // - Flechas, puntos y deslizamiento táctil
+        // - Cambio automático cada 6 segundos
+        // - Se pausa al pasar el mouse o tocar el carrusel
+        // ==========================================
+
+        const heroCarouselProducts = [
+            {
+                image: "camisa1.jpeg",
+                title: "Camisas y playeras",
+                description: "Personaliza tus prendas y expresa tu estilo."
+            },
+            {
+                image: "gorra2.jpeg",
+                title: "Gorras originales",
+                description: "Encuentra tu próximo estilo en DL Luxury."
+            },
+            {
+                image: "hoddie3.jpeg",
+                title: "Hoodies",
+                description: "Personaliza tus hoodies a tu manera."
+            },
+            {
+                image: "perfumes4.jpeg",
+                title: "Perfumes árabes",
+                description: "Fragancias con personalidad y carácter."
+            },
+            {
+                image: "biker5.jpeg",
+                title: "Accesorios biker",
+                description: "Complementos para tu estilo sobre ruedas."
+            }
+        ];
+
+        const CAROUSEL_INTERVAL = 6000;
+
+        const heroFrame = document.getElementById("heroCarouselFrame");
+        const heroCarouselImage = document.getElementById("heroCarouselImage");
+        const heroCarouselTitle = document.getElementById("heroCarouselTitle");
+        const heroCarouselDescription = document.getElementById("heroCarouselDescription");
+        const heroCarouselCounter = document.getElementById("heroCarouselCounter");
+        const heroCarouselDots = document.getElementById("heroCarouselDots");
+
+        let heroCarouselIndex = 0;
+        let heroCarouselTimer = null;
+        let heroSwapTimeout = null;
+
+        // Crear los puntos de navegación
+        heroCarouselProducts.forEach((product, i) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", "Ver " + product.title);
+            dot.addEventListener("click", () => {
+                goToSlide(i);
+                restartAutoplay();
             });
+            heroCarouselDots.appendChild(dot);
         });
+
+        function updateDots() {
+            heroCarouselDots.querySelectorAll("button").forEach((dot, i) => {
+                dot.classList.toggle("active", i === heroCarouselIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            heroCarouselIndex =
+                (index + heroCarouselProducts.length) % heroCarouselProducts.length;
+
+            const product = heroCarouselProducts[heroCarouselIndex];
+
+            clearTimeout(heroSwapTimeout);
+            heroCarouselImage.style.opacity = "0";
+
+            heroSwapTimeout = setTimeout(() => {
+                heroCarouselImage.src = product.image;
+                heroCarouselImage.alt = product.title;
+
+                heroCarouselTitle.textContent = product.title;
+                heroCarouselDescription.textContent = product.description;
+                heroCarouselCounter.textContent =
+                    (heroCarouselIndex + 1) + " / " + heroCarouselProducts.length;
+
+                heroCarouselImage.style.opacity = "1";
+            }, 300);
+
+            updateDots();
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            heroCarouselTimer = setInterval(() => {
+                goToSlide(heroCarouselIndex + 1);
+            }, CAROUSEL_INTERVAL);
+        }
+
+        function stopAutoplay() {
+            clearInterval(heroCarouselTimer);
+        }
+
+        function restartAutoplay() {
+            startAutoplay();
+        }
+
+        document.getElementById("heroPrev").addEventListener("click", () => {
+            goToSlide(heroCarouselIndex - 1);
+            restartAutoplay();
+        });
+
+        document.getElementById("heroNext").addEventListener("click", () => {
+            goToSlide(heroCarouselIndex + 1);
+            restartAutoplay();
+        });
+
+        // Pausar al pasar el mouse
+        heroFrame.addEventListener("mouseenter", stopAutoplay);
+        heroFrame.addEventListener("mouseleave", startAutoplay);
+
+        // Deslizar con el dedo (móvil)
+        let touchStartX = 0;
+
+        heroFrame.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+            stopAutoplay();
+        }, { passive: true });
+
+        heroFrame.addEventListener("touchend", (e) => {
+            const diff = e.changedTouches[0].clientX - touchStartX;
+
+            if (Math.abs(diff) > 40) {
+                goToSlide(heroCarouselIndex + (diff < 0 ? 1 : -1));
+            }
+
+            startAutoplay();
+        }, { passive: true });
+
+        // Precargar las imágenes
+        heroCarouselProducts.forEach(product => {
+            const image = new Image();
+            image.src = product.image;
+        });
+
+        updateDots();
+        startAutoplay();
+
     </script>
 
 </body>
