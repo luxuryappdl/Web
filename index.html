@@ -1,1335 +1,431 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drip Luxury | Perfumes Árabes, Gorras New Era, Ropa y Accesorios Biker</title>
-    <meta name="description"
-        content="Drip Luxury: perfumes árabes y decants, gorras New Era, camisas y hoodies personalizables y accesorios biker en Guatemala.">
-    <meta name="theme-color" content="#121110">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <style>
-        :root {
-            --bg: #121110;
-            --bg2: #181715;
-            --card: #201e1b;
-            --gold: #d4af4a;
-            --gold2: #e8c766;
-            --text: #f5f2ea;
-            --muted: #bbb5a8;
-            --line: #38332a
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px
-        }
-
-        body {
-            font-family: Inter, "Segoe UI", Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none
-        }
-
-        button,
-        input,
-        textarea {
-            font: inherit;
-            color: inherit
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--gold2);
-            outline-offset: 2px
-        }
-
-        .container {
-            width: min(1180px, 92%);
-            margin: auto
-        }
-
-        section {
-            padding: 75px 0
-        }
-
-        .alt {
-            background: var(--bg2)
-        }
-
-        h1,
-        h2 {
-            line-height: 1.12;
-            letter-spacing: -.5px
-        }
-
-        h1 {
-            font-size: clamp(38px, 5vw, 62px);
-            margin-bottom: 20px
-        }
-
-        h2 {
-            font-size: clamp(30px, 4vw, 46px)
-        }
-
-        h1 span,
-        h2 span {
-            display: block;
-            color: var(--gold)
-        }
-
-        .muted,
-        .intro {
-            color: var(--muted)
-        }
-
-        .intro {
-            max-width: 620px;
-            margin-top: 14px
-        }
-
-        .pill {
-            display: inline-block;
-            color: var(--gold);
-            border: 1px solid var(--line);
-            background: #d4af4a14;
-            padding: 6px 14px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 18px
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 12px 22px;
-            border-radius: 8px;
-            border: 1px solid var(--line);
-            font-weight: 800;
-            cursor: pointer;
-            transition: .25s;
-            background: transparent
-        }
-
-        .btn:hover {
-            border-color: var(--gold);
-            transform: translateY(-2px)
-        }
-
-        .gold {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: #171717
-        }
-
-        .gold:hover {
-            background: var(--gold2)
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 24px
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: #121110f5;
-            border-bottom: 1px solid var(--line)
-        }
-
-        .nav {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px
-        }
-
-        .brand {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            font-weight: 900;
-            font-size: 19px;
-            letter-spacing: 1px
-        }
-
-        .brand b {
-            font: 400 28px Georgia, serif;
-            color: var(--gold)
-        }
-
-        .links {
-            display: flex;
-            gap: 26px;
-            font-size: 14px;
-            color: var(--muted)
-        }
-
-        .links a:hover {
-            color: var(--gold)
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            font-size: 14px;
-            font-weight: 700
-        }
-
-        .hero {
-            padding: 55px 0 30px;
-            background: radial-gradient(circle at 80% 40%, #d4af4a26, transparent 45%)
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.3fr .7fr;
-            gap: 45px;
-            align-items: center
-        }
-
-        .hero p {
-            max-width: 580px
-        }
-
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 24px
-        }
-
-        .chips a {
-            border: 1px solid var(--line);
-            border-radius: 30px;
-            padding: 6px 13px;
-            font-size: 13px
-        }
-
-        .chips i {
-            color: var(--gold);
-            margin-right: 5px
-        }
-
-        .hero-card {
-            width: 100%;
-            max-width: 350px;
-            justify-self: center;
-            background: var(--card);
-            border: 1px solid var(--gold);
-            border-radius: 18px;
-            padding: 16px;
-            box-shadow: 0 0 45px #d4af4a30
-        }
-
-        .count {
-            font-size: 12px;
-            color: var(--muted);
-            margin-bottom: 10px
-        }
-
-        .frame {
-            position: relative;
-            aspect-ratio: 3/4;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #2b2925;
-            touch-action: pan-y
-        }
-
-        .frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: opacity .3s
-        }
-
-        .hero-card h3 {
-            margin-top: 12px
-        }
-
-        .hero-card small {
-            display: block;
-            color: var(--muted);
-            min-height: 42px
-        }
-
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px
-        }
-
-        .arrow {
-            width: 36px;
-            height: 36px;
-            border: 1px solid var(--gold);
-            border-radius: 8px;
-            background: transparent;
-            color: var(--gold);
-            cursor: pointer
-        }
-
-        .arrow:hover {
-            background: var(--gold);
-            color: #171717
-        }
-
-        .dots {
-            display: flex;
-            gap: 7px
-        }
-
-        .dots button {
-            width: 8px;
-            height: 8px;
-            border: 0;
-            border-radius: 10px;
-            background: #6d6657;
-            cursor: pointer
-        }
-
-        .dots button.active {
-            background: var(--gold);
-            width: 22px
-        }
-
-        .trust {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 14px;
-            border-top: 1px solid var(--line);
-            margin-top: 45px;
-            padding-top: 20px;
-            font-size: 14px
-        }
-
-        .trust i {
-            color: var(--gold);
-            margin-right: 8px
-        }
-
-        .about {
-            max-width: 850px;
-            margin: auto;
-            text-align: center
-        }
-
-        .about .intro {
-            margin-inline: auto
-        }
-
-        .about .actions {
-            justify-content: center
-        }
-
-        blockquote {
-            border-left: 3px solid var(--gold);
-            padding-left: 14px;
-            margin-top: 20px;
-            font-style: italic;
-            color: var(--muted)
-        }
-
-        .three {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 35px
-        }
-
-        .box {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 10px
-        }
-
-        .box>i {
-            font-size: 26px;
-            color: var(--gold)
-        }
-
-        .box p {
-            color: var(--muted);
-            font-size: 14px
-        }
-
-        .tag {
-            margin-top: auto;
-            color: var(--gold);
-            border: 1px solid var(--line);
-            border-radius: 6px;
-            padding: 3px 10px;
-            font-size: 12px
-        }
-
-        .cats {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 15px;
-            margin-top: 35px
-        }
-
-        .cat {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: .3s
-        }
-
-        .cat:hover {
-            border-color: var(--gold);
-            transform: translateY(-5px)
-        }
-
-        .cat img {
-            width: 100%;
-            aspect-ratio: 3/4;
-            object-fit: cover;
-            background: #2b2925
-        }
-
-        .cat div {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            gap: 8px
-        }
-
-        .cat h3 {
-            font-size: 16px;
-            line-height: 1.3
-        }
-
-        .cat p {
-            color: var(--muted);
-            font-size: 13px
-        }
-
-        .cat b {
-            margin-top: auto;
-            color: var(--gold);
-            font-size: 13px
-        }
-
-        .cta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 14px;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 18px;
-            margin-top: 24px
-        }
-
-        .review {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            border: 1px solid var(--gold);
-            border-radius: 18px;
-            padding: 30px;
-            background: var(--card)
-        }
-
-        .review p {
-            font-size: 19px
-        }
-
-        .review div:last-child {
-            display: flex;
-            gap: 10px
-        }
-
-        .faq {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 28px;
-            align-items: start
-        }
-
-        details {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 20px
-        }
-
-        summary {
-            font-weight: 800;
-            cursor: pointer
-        }
-
-        details p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-top: 10px
-        }
-
-        .contact {
-            display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 35px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            padding: 35px
-        }
-
-        .phone {
-            display: block;
-            color: var(--gold);
-            font-size: 25px;
-            font-weight: 900;
-            margin-top: 18px
-        }
-
-        form {
-            display: grid;
-            gap: 14px
-        }
-
-        label {
-            display: grid;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 800
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 13px;
-            background: var(--bg);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            font-weight: 400
-        }
-
-        footer {
-            background: var(--bg2);
-            border-top: 1px solid var(--line);
-            padding: 55px 0 22px;
-            font-size: 14px
-        }
-
-        .foot {
-            display: grid;
-            grid-template-columns: 1.3fr 1fr 1fr 1fr;
-            gap: 35px
-        }
-
-        .foot h3 {
-            color: var(--gold);
-            margin-bottom: 14px;
-            font-size: 16px
-        }
-
-        .foot a,
-        .foot p {
-            display: block;
-            color: var(--muted);
-            margin-bottom: 10px
-        }
-
-        .foot a:hover {
-            color: var(--gold)
-        }
-
-        .copy {
-            text-align: center;
-            border-top: 1px solid var(--line);
-            margin-top: 30px;
-            padding-top: 20px;
-            color: var(--muted)
-        }
-
-        .wa {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            z-index: 200;
-            background: #16834a;
-            color: #fff;
-            padding: 12px 18px;
-            border-radius: 40px;
-            font-weight: 800
-        }
-
-        .top {
-            position: fixed;
-            right: 25px;
-            bottom: 82px;
-            z-index: 199;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 1px solid var(--gold);
-            background: var(--card);
-            color: var(--gold);
-            cursor: pointer;
-            display: none
-        }
-
-        @media(max-width:1000px) {
-            .cats {
-                grid-template-columns: repeat(3, 1fr)
-            }
-
-            .foot {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .links {
-                gap: 14px
-            }
-
-            .nav {
-                flex-wrap: wrap;
-                padding: 12px 0
-            }
-
-            .links {
-                order: 3;
-                width: 100%;
-                overflow-x: auto
-            }
-        }
-
-        @media(max-width:700px) {
-
-            .hero-grid,
-            .three,
-            .faq,
-            .contact,
-            .foot {
-                grid-template-columns: 1fr
-            }
-
-            .cats {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .nav-actions>a:first-child {
-                display: none
-            }
-
-            .review {
-                flex-direction: column;
-                align-items: flex-start
-            }
-
-            .contact {
-                padding: 22px
-            }
-
-            html {
-                scroll-padding-top: 125px
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            html {
-                scroll-behavior: auto
-            }
-
-            * {
-                transition: none !important
-            }
-        }
-
-        /* ===== ANIMACIONES ===== */
-        .progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 100%;
-            background: linear-gradient(90deg, var(--gold), #fff1bd);
-            transform-origin: left;
-            transform: scaleX(0);
-            z-index: 300
-        }
-
-        .hero {
-            position: relative;
-            overflow: hidden
-        }
-
-        .hero .container {
-            position: relative;
-            z-index: 1
-        }
-
-        .hero::before,
-        .hero::after {
-            content: "";
-            position: absolute;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #d4af4a33, transparent 70%);
-            animation: drift 12s ease-in-out infinite alternate;
-            pointer-events: none
-        }
-
-        .hero::before {
-            left: -150px;
-            top: -100px
-        }
-
-        .hero::after {
-            right: -120px;
-            bottom: -160px;
-            animation-delay: -6s
-        }
-
-        @keyframes drift {
-            to {
-                translate: 120px 70px;
-                scale: 1.25
-            }
-        }
-
-        @keyframes up {
-            from {
-                opacity: 0;
-                translate: 0 40px;
-                filter: blur(6px)
-            }
-        }
-
-        .hero-grid>div>* {
-            animation: up .8s both
-        }
-
-        .hero-grid>div>:nth-child(2) {
-            animation-delay: .12s
-        }
-
-        .hero-grid>div>:nth-child(3) {
-            animation-delay: .24s
-        }
-
-        .hero-grid>div>:nth-child(4) {
-            animation-delay: .36s
-        }
-
-        .hero-grid>div>:nth-child(5) {
-            animation-delay: .48s
-        }
-
-        .hero-card {
-            animation: up 1s .3s both, float 6s 1.5s ease-in-out infinite
-        }
-
-        @keyframes float {
-            50% {
-                translate: 0 -12px;
-                box-shadow: 0 20px 70px #d4af4a55
-            }
-        }
-
-        h1 span,
-        h2 span:not([style]) {
-            background: linear-gradient(100deg, var(--gold) 35%, #fff4c4 50%, var(--gold) 65%) 0/250% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: shine 4s linear infinite
-        }
-
-        @keyframes shine {
-            from {
-                background-position: 100% 0
-            }
-
-            to {
-                background-position: -50% 0
-            }
-        }
-
-        #slide.zoom {
-            animation: zoom 6s ease-out both
-        }
-
-        @keyframes zoom {
-            from {
-                opacity: .2;
-                scale: 1.15
-            }
-
-            15% {
-                opacity: 1
-            }
-
-            to {
-                scale: 1
-            }
-        }
-
-        .btn {
-            position: relative;
-            overflow: hidden
-        }
-
-        .gold::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 40%;
-            left: -60%;
-            background: linear-gradient(90deg, transparent, #fff9, transparent);
-            transform: skewX(-20deg);
-            animation: sweep 3.5s infinite
-        }
-
-        @keyframes sweep {
-
-            45%,
-            100% {
-                left: 140%
-            }
-        }
-
-        .marquee {
-            overflow: hidden;
-            white-space: nowrap;
-            border-block: 1px solid var(--line);
-            padding: 16px 0;
-            color: var(--gold);
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase
-        }
-
-        .marquee div {
-            display: inline-block;
-            animation: run 30s linear infinite
-        }
-
-        .marquee span {
-            margin-right: 40px
-        }
-
-        @keyframes run {
-            to {
-                transform: translateX(-50%)
-            }
-        }
-
-        .reveal {
-            opacity: 0
-        }
-
-        .reveal.in {
-            opacity: 1;
-            animation: up .8s var(--d, 0s) backwards
-        }
-
-        .cat img {
-            transition: scale .6s
-        }
-
-        .cat:hover img {
-            scale: 1.1
-        }
-
-        .cat img {
-            clip-path: inset(0)
-        }
-
-        .box>i {
-            transition: .5s
-        }
-
-        .box:hover>i {
-            rotate: -12deg;
-            scale: 1.25
-        }
-
-        .box,
-        .cat {
-            transition: transform .25s, border-color .25s, box-shadow .25s
-        }
-
-        .box:hover,
-        .cat:hover {
-            border-color: var(--gold);
-            box-shadow: 0 14px 40px #d4af4a2e
-        }
-
-        .wa {
-            animation: pulse 2s infinite
-        }
-
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 #16834acc
-            }
-
-            100% {
-                box-shadow: 0 0 0 18px #16834a00
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important
-            }
-
-            .reveal {
-                opacity: 1
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drip Luxury | Perfumes Árabes, Gorras New Era, Ropa y Accesorios Biker</title>
+<meta name="description" content="Drip Luxury: perfumes árabes y decants, gorras New Era, camisas y hoodies personalizables y accesorios biker en Guatemala.">
+<meta name="theme-color" content="#121110">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#121110;--bg2:#181715;--card:#201e1b;--gold:#d4af4a;--gold2:#e8c766;--text:#f5f2ea;--muted:#bbb5a8;--line:#38332a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.container{width:min(1180px,92%);margin:auto}
+section{padding:75px 0}
+.alt{background:var(--bg2)}
+h1,h2{line-height:1.12;letter-spacing:-.5px}
+h1{font-size:clamp(38px,5vw,62px);margin-bottom:20px}
+h2{font-size:clamp(30px,4vw,46px)}
+h1 span,h2 span{display:block;color:var(--gold)}
+.muted,.intro{color:var(--muted)}
+.intro{max-width:620px;margin-top:14px}
+.pill{display:inline-block;color:var(--gold);border:1px solid var(--line);background:#d4af4a14;padding:6px 14px;border-radius:30px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:8px;border:1px solid var(--line);font-weight:800;cursor:pointer;transition:.25s;background:transparent}
+.btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.gold{background:var(--gold);border-color:var(--gold);color:#171717}
+.gold:hover{background:var(--gold2)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+header{position:sticky;top:0;z-index:100;background:#121110f5;border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:19px;letter-spacing:1px}
+.brand b{font:400 28px Georgia,serif;color:var(--gold)}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:700}
+
+.hero{padding:55px 0 30px;background:radial-gradient(circle at 80% 40%,#d4af4a26,transparent 45%)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center}
+.hero p{max-width:580px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips a{border:1px solid var(--line);border-radius:30px;padding:6px 13px;font-size:13px}
+.chips i{color:var(--gold);margin-right:5px}
+.hero-card{width:100%;max-width:350px;justify-self:center;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:16px;box-shadow:0 0 45px #d4af4a30}
+.count{font-size:12px;color:var(--muted);margin-bottom:10px}
+.frame{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#2b2925;touch-action:pan-y}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.hero-card h3{margin-top:12px}
+.hero-card small{display:block;color:var(--muted);min-height:42px}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.arrow{width:36px;height:36px;border:1px solid var(--gold);border-radius:8px;background:transparent;color:var(--gold);cursor:pointer}
+.arrow:hover{background:var(--gold);color:#171717}
+.dots{display:flex;gap:7px}
+.dots button{width:8px;height:8px;border:0;border-radius:10px;background:#6d6657;cursor:pointer}
+.dots button.active{background:var(--gold);width:22px}
+.trust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:14px}
+.trust i{color:var(--gold);margin-right:8px}
+
+.about{max-width:850px;margin:auto;text-align:center}.about .intro{margin-inline:auto}.about .actions{justify-content:center}
+blockquote{border-left:3px solid var(--gold);padding-left:14px;margin-top:20px;font-style:italic;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.box>i{font-size:26px;color:var(--gold)}
+.box p{color:var(--muted);font-size:14px}
+.tag{margin-top:auto;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:12px}
+
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:35px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.cat:hover{border-color:var(--gold);transform:translateY(-5px)}
+.cat img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#2b2925}
+.cat div{padding:16px;display:flex;flex-direction:column;flex:1;gap:8px}
+.cat h3{font-size:16px;line-height:1.3}
+.cat p{color:var(--muted);font-size:13px}
+.cat b{margin-top:auto;color:var(--gold);font-size:13px}
+
+.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:24px}
+.review{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--gold);border-radius:18px;padding:30px;background:var(--card)}
+.review p{font-size:19px}
+.review div:last-child{display:flex;gap:10px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:28px;align-items:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);font-size:14px;margin-top:10px}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:35px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:35px}
+.phone{display:block;color:var(--gold);font-size:25px;font-weight:900;margin-top:18px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:800}
+input,textarea{width:100%;padding:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-weight:400}
+
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:55px 0 22px;font-size:14px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:35px}
+.foot h3{color:var(--gold);margin-bottom:14px;font-size:16px}
+.foot a,.foot p{display:block;color:var(--muted);margin-bottom:10px}
+.foot a:hover{color:var(--gold)}
+.copy{text-align:center;border-top:1px solid var(--line);margin-top:30px;padding-top:20px;color:var(--muted)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:200;background:#16834a;color:#fff;padding:12px 18px;border-radius:40px;font-weight:800}
+.top{position:fixed;right:25px;bottom:82px;z-index:199;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);cursor:pointer;display:none}
+
+@media(max-width:1000px){.cats{grid-template-columns:repeat(3,1fr)}.foot{grid-template-columns:1fr 1fr}.links{gap:14px}.nav{flex-wrap:wrap;padding:12px 0}.links{order:3;width:100%;overflow-x:auto}}
+@media(max-width:700px){.hero-grid,.three,.faq,.contact,.foot{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr}.nav-actions>a:first-child{display:none}.review{flex-direction:column;align-items:flex-start}.contact{padding:22px}html{scroll-padding-top:125px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== ANIMACIONES ===== */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),#fff1bd);transform-origin:left;transform:scaleX(0);z-index:300}
+.hero{position:relative;overflow:hidden}
+.hero .container{position:relative;z-index:1}
+.hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#d4af4a33,transparent 70%);animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.hero::before{left:-150px;top:-100px}
+.hero::after{right:-120px;bottom:-160px;animation-delay:-6s}
+@keyframes drift{to{translate:120px 70px;scale:1.25}}
+@keyframes up{from{opacity:0;translate:0 40px;filter:blur(6px)}}
+.hero-grid>div>*{animation:up .8s both}
+.hero-grid>div>:nth-child(2){animation-delay:.12s}
+.hero-grid>div>:nth-child(3){animation-delay:.24s}
+.hero-grid>div>:nth-child(4){animation-delay:.36s}
+.hero-grid>div>:nth-child(5){animation-delay:.48s}
+.hero-card{animation:up 1s .3s both,float 6s 1.5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px;box-shadow:0 20px 70px #d4af4a55}}
+h1 span,h2 span:not([style]){background:linear-gradient(100deg,var(--gold) 35%,#fff4c4 50%,var(--gold) 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+#slide.zoom{animation:zoom 6s ease-out both}
+@keyframes zoom{from{opacity:.2;scale:1.15}15%{opacity:1}to{scale:1}}
+.btn{position:relative;overflow:hidden}
+.gold::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:sweep 3.5s infinite}
+@keyframes sweep{45%,100%{left:140%}}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:16px 0;color:var(--gold);font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.marquee div{display:inline-block;animation:run 30s linear infinite}
+.marquee span{margin-right:40px}
+@keyframes run{to{transform:translateX(-50%)}}
+.reveal{opacity:0}
+.reveal.in{opacity:1;animation:up .8s var(--d,0s) backwards}
+.cat img{transition:scale .6s}
+.cat:hover img{scale:1.1}
+.cat img{clip-path:inset(0)}
+.box>i{transition:.5s}
+.box:hover>i{rotate:-12deg;scale:1.25}
+.box,.cat{transition:transform .25s,border-color .25s,box-shadow .25s}
+.box:hover,.cat:hover{border-color:var(--gold);box-shadow:0 14px 40px #d4af4a2e}
+.wa{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #16834acc}100%{box-shadow:0 0 0 18px #16834a00}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.reveal{opacity:1}}
+</style>
 </head>
-
 <body>
-    <div class="progress" id="progress"></div>
+<div class="progress" id="progress"></div>
 
-    <header>
-        <div class="container nav">
-            <a href="#inicio" class="brand"><b>DL</b> DRIP LUXURY</a>
-            <nav class="links">
-                <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#categorias">Categorías</a><a
-                    href="#garantia">Garantía</a><a href="#contacto">Contacto</a>
-            </nav>
-            <div class="nav-actions">
-                <a href="tel:+50257255468"><i class="fas fa-phone"></i> +502 5725-5468</a>
-                <a class="btn gold" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener">Ir a la
-                    tienda</a>
-            </div>
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="brand"><b>DL</b> DRIP LUXURY</a>
+    <nav class="links">
+      <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#categorias">Categorías</a><a href="#garantia">Garantía</a><a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="tel:+50257255468"><i class="fas fa-phone"></i> +502 5725-5468</a>
+      <a class="btn gold" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener">Ir a la tienda</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">Moda urbana · Perfumes árabes · Biker</span>
+        <h1>Viste tu estilo. <span>Marca la diferencia.</span></h1>
+        <p class="muted">Perfumes árabes y gorras New Era 100% originales, decants exactos de 5 ml y 10 ml, prendas personalizadas y accesorios biker. Curaduría exclusiva con envíos a toda Guatemala.</p>
+        <div class="actions">
+          <a class="btn gold" href="#categorias">Ver categorías</a>
+          <a class="btn" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener">Explorar tienda</a>
         </div>
-    </header>
-
-    <main>
-
-        <!-- INICIO -->
-        <section class="hero" id="inicio">
-            <div class="container">
-                <div class="hero-grid">
-                    <div>
-                        <span class="pill">Moda urbana · Perfumes árabes · Biker</span>
-                        <h1>Viste tu estilo. <span>Marca la diferencia.</span></h1>
-                        <p class="muted">Perfumería árabe, decants exactos de 5 ml y 10 ml, gorras originales New Era,
-                            prendas personalizadas y accesorios biker. Curaduría exclusiva con envíos a toda Guatemala.
-                        </p>
-                        <div class="actions">
-                            <a class="btn gold" href="#categorias">Ver categorías</a>
-                            <a class="btn" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
-                                rel="noopener">Explorar tienda</a>
-                        </div>
-                        <div class="chips">
-                            <a href="#categorias"><i class="fas fa-shirt"></i> Camisas</a>
-                            <a href="#categorias"><i class="fas fa-hat-cowboy-side"></i> Gorras</a>
-                            <a href="#categorias"><i class="fas fa-user-ninja"></i> Hoodies</a>
-                            <a href="#categorias"><i class="fas fa-spray-can-sparkles"></i> Perfumes árabes</a>
-                            <a href="#categorias"><i class="fas fa-motorcycle"></i> Accesorios biker</a>
-                        </div>
-                    </div>
-
-                    <aside class="hero-card" aria-label="Productos destacados">
-                        <div class="count">DESTACADO · <span id="counter">1 / 5</span></div>
-                        <div class="frame" id="frame"><img id="slide" src="perfumes4.jpeg"
-                                alt="Perfumes árabes y decants"></div>
-                        <h3 id="slideTitle">Perfumes Árabes &amp; Decants</h3>
-                        <small id="slideText">Fragancias con personalidad, estela y carácter. Frascos y muestras de 5 y
-                            10 ml.</small>
-                        <div class="controls">
-                            <button class="arrow" id="prev" aria-label="Imagen anterior">‹</button>
-                            <div class="dots" id="dots"></div>
-                            <button class="arrow" id="next" aria-label="Imagen siguiente">›</button>
-                        </div>
-                    </aside>
-                </div>
-
-                <div class="trust">
-                    <span><i class="fas fa-box"></i>Envíos rápidos en toda Guatemala</span>
-                    <span><i class="fas fa-flask"></i>Decants 100% auténticos (5 ml y 10 ml)</span>
-                    <span><i class="fab fa-whatsapp"></i>Atención y pedidos directos por WhatsApp</span>
-                </div>
-            </div>
-        </section>
-
-        <div class="marquee" aria-hidden="true">
-            <div><span>Perfumes árabes ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era
-                    ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala
-                    ✦</span><span>Perfumes árabes ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era
-                    ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala
-                    ✦</span><span>Perfumes árabes ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era
-                    ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala
-                    ✦</span><span>Perfumes árabes ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era
-                    ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala ✦</span>
-            </div>
+        <div class="chips">
+          <a href="#categorias"><i class="fas fa-shirt"></i> Camisas</a>
+          <a href="#categorias"><i class="fas fa-hat-cowboy-side"></i> Gorras</a>
+          <a href="#categorias"><i class="fas fa-user-ninja"></i> Hoodies</a>
+          <a href="#categorias"><i class="fas fa-spray-can-sparkles"></i> Perfumes árabes</a>
+          <a href="#categorias"><i class="fas fa-motorcycle"></i> Accesorios biker</a>
         </div>
+      </div>
 
-        <!-- NOSOTROS -->
-        <section id="nosotros" class="alt">
-            <div class="container">
-                <div class="about">
-                    <div>
-                        <span class="pill">Quiénes somos · Nuestra historia</span>
-                        <h2>Elegancia con sello propio. <span>Autenticidad garantizada.</span></h2>
-                        <p class="intro">En Drip Luxury no solo vendemos productos; seleccionamos piezas que marcan la
-                            diferencia. Nacimos en Guatemala para acercarte lo mejor del streetwear urbano, accesorios
-                            biker y perfumería árabe de alta gama, tanto en perfumes completos como en decants de 5 ml y
-                            10 ml medidos con total exactitud. Curamos cada detalle para quienes buscan destacar sin
-                            complicaciones.</p>
-                        <blockquote>“No se trata de lo que vistes, sino de la presencia que dejas.”</blockquote>
-                        <div class="actions">
-                            <a class="btn gold" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
-                                rel="noopener">Explorar catálogo</a>
-                            <a class="btn" href="https://wa.me/50257255468" target="_blank" rel="noopener">Hablar por
-                                WhatsApp</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="three">
-                    <div class="box"><i class="fas fa-award"></i>
-                        <h3>100% Original</h3>
-                        <p>Fragancias árabes originales, gorras genuinas y prendas inspeccionadas una por una.</p>
-                    </div>
-                    <div class="box"><i class="fas fa-eye-dropper"></i>
-                        <h3>Decants de 5 ml y 10 ml</h3>
-                        <p>Muestras exactas extraídas con precisión directo de frascos legítimos para que pruebes sin
-                            gastar de más.</p>
-                    </div>
-                    <div class="box"><i class="fas fa-box"></i>
-                        <h3>Envíos en Guatemala</h3>
-                        <p>Coordinación directa y transparente por WhatsApp, con entrega segura en todo el país.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CATEGORÍAS -->
-        <section id="categorias">
-            <div class="container">
-                <span class="pill">Qué ofrecemos</span>
-                <h2>Todo para tu estilo</h2>
-                <p class="intro">Ropa, Gorras New Era, perfumes y accesorios biker en un solo lugar. Descubre las piezas
-                    que mejor van contigo.</p>
-                <div class="cats">
-                    <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img
-                            src="camisa1.jpeg" alt="Camisas y playeras">
-                        <div>
-                            <h3>Camisas y playeras</h3>
-                            <p>Personaliza tus prendas con diseños que reflejen tu identidad.</p><b>Ver colección ↗</b>
-                        </div>
-                    </a>
-                    <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img
-                            src="gorra2.jpeg" alt="Gorras New Era">
-                        <div>
-                            <h3>Gorras New Era</h3>
-                            <p>Gorras New Era 100% auténticas para elevar tu estilo.</p><b>Ver colección ↗</b>
-                        </div>
-                    </a>
-                    <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img
-                            src="hoddie3.jpeg" alt="Hoodies">
-                        <div>
-                            <h3>Hoodies</h3>
-                            <p>Personaliza tus hoodies y crea un estilo propio.</p><b>Ver colección ↗</b>
-                        </div>
-                    </a>
-                    <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img
-                            src="perfumes4.jpeg" alt="Perfumes árabes">
-                        <div>
-                            <h3>Perfumes árabes</h3>
-                            <p>Fragancias con personalidad y carácter.</p><b>Ver colección ↗</b>
-                        </div>
-                    </a>
-                    <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img
-                            src="biker5.jpeg" alt="Accesorios biker">
-                        <div>
-                            <h3>Accesorios biker</h3>
-                            <p>Complementos para quienes viven el estilo sobre ruedas.</p><b>Ver colección ↗</b>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- GARANTÍA -->
-        <section id="garantia" class="alt">
-            <div class="container">
-                <span class="pill">Garantía · Respaldo real</span>
-                <h2><span style="color:var(--text)">Autenticidad verificada.</span></h2>
-                <p class="intro">Fragancias árabes originales, decants de 5 ml y 10 ml medidos con precisión y
-                    coordinación directa para tus entregas en Guatemala.</p>
-                <div class="three">
-                    <div class="box"><i class="fas fa-award"></i>
-                        <h3>Origen y autenticidad</h3>
-                        <p>Trabajamos solo con piezas originales importadas: perfumes árabes legítimos, gorras New Era
-                            con sellos de autenticidad y ropa urbana seleccionada.</p><span class="tag">100%
-                            Genuino</span>
-                    </div>
-                    <div class="box"><i class="fas fa-eye-dropper"></i>
-                        <h3>Decants medidos</h3>
-                        <p>Muestras exactas de 5 ml y 10 ml extraídas con higiene directo de botellas oficiales. Lo que
-                            pides es lo que recibes, medido al mililitro.</p><span class="tag">Precisión
-                            garantizada</span>
-                    </div>
-                    <div class="box"><i class="fas fa-box-open"></i>
-                        <h3>Envíos y cambios claros</h3>
-                        <p>Coordinación directa por WhatsApp. Revisión de tu producto al recibir y respaldo total ante
-                            cualquier inconveniente en tu pedido.</p><span class="tag">Garantía DL</span>
-                    </div>
-                </div>
-                <div class="cta">
-                    <span>Tu compra está respaldada de principio a fin.</span>
-                    <a class="btn gold" href="https://wa.me/50257255468" target="_blank" rel="noopener"><i
-                            class="fab fa-whatsapp"></i> Hablar por WhatsApp</a>
-                    <a class="btn" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener">Ver
-                        catálogo</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- FRASES -->
-        <section>
-            <div class="container review">
-                <p id="quote">Descubre el estilo que mejor representa tu personalidad con Drip Luxury.</p>
-                <div><button class="arrow" id="prevQ" aria-label="Frase anterior">‹</button><button class="arrow"
-                        id="nextQ" aria-label="Frase siguiente">›</button></div>
-            </div>
-        </section>
-
-        <!-- PREGUNTAS -->
-        <section id="preguntas" class="alt">
-            <div class="container">
-                <span class="pill">Resolvemos tus dudas</span>
-                <h2>Preguntas frecuentes</h2>
-                <div class="faq">
-                    <details>
-                        <summary>¿Qué productos venden?</summary>
-                        <p>Camisas y hoodies personalizables, gorras New Era, perfumes árabes, decants y accesorios
-                            biker.</p>
-                    </details>
-                    <details>
-                        <summary>¿Puedo personalizar camisas y hoodies?</summary>
-                        <p>¡Sí! Consulta con nosotros las opciones disponibles para tus prendas.</p>
-                    </details>
-                    <details>
-                        <summary>¿Las gorras son originales?</summary>
-                        <p>Sí, son Gorras New Era 100% auténticas. Escríbenos para consultar disponibilidad.</p>
-                    </details>
-                    <details>
-                        <summary>¿Dónde puedo comprar?</summary>
-                        <p>En nuestra tienda online. Para perfumes, accesorios u otras consultas, escríbenos por
-                            WhatsApp.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACTO -->
-        <section id="contacto">
-            <div class="container contact">
-                <div>
-                    <span class="pill">Contacto directo</span>
-                    <h2>¿Buscas algo especial?</h2>
-                    <p class="intro">¿Quieres personalizar una camisa o hoodie? ¿Buscas una gorra New Era, un perfume
-                        árabe o un accesorio biker? Escríbenos y te ayudaremos.</p>
-                    <a class="phone" href="tel:+50257255468">+502 5725-5468</a>
-                    <div class="actions"><a class="btn" href="https://luxuryappdl.github.io/DLuxury/" target="_blank"
-                            rel="noopener">Entrar a la tienda ↗</a></div>
-                </div>
-                <form id="form">
-                    <label>Tu nombre<input id="name" placeholder="¿Cómo te llamas?" autocomplete="name"
-                            required></label>
-                    <label>Tu teléfono<input id="tel" type="tel" placeholder="Tu número de contacto" autocomplete="tel"
-                            required></label>
-                    <label>¿Qué producto buscas?<textarea id="msg" rows="4"
-                            placeholder="Cuéntanos qué camisa, hoodie, gorra, perfume o accesorio te interesa."
-                            required></textarea></label>
-                    <button class="btn gold" type="submit"><i class="fab fa-whatsapp"></i> Enviar por WhatsApp</button>
-                    <small class="muted">Tu consulta se abrirá en WhatsApp para que puedas enviarla.</small>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container foot">
-            <div>
-                <h3>DRIP LUXURY</h3>
-                <p>Viste tu estilo. Marca la diferencia. Prendas personalizables, gorras New Era, perfumes árabes y
-                    accesorios biker.</p>
-            </div>
-            <div>
-                <h3>Contacto</h3>
-                <p><i class="fas fa-location-dot"></i> Guatemala</p><a href="tel:+50257255468"><i
-                        class="fas fa-phone"></i> +502 5725-5468</a><a href="https://wa.me/50257255468" target="_blank"
-                    rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-            </div>
-            <div>
-                <h3>Explora</h3><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a
-                    href="#categorias">Categorías</a><a href="#garantia">Garantía</a><a href="#contacto">Contacto</a>
-            </div>
-            <div>
-                <h3>Redes sociales</h3><a href="https://www.instagram.com/dripluxury502/" target="_blank"
-                    rel="noopener"><i class="fab fa-instagram"></i> @dripluxury502</a><a
-                    href="https://www.tiktok.com/@drip_luxury_502" target="_blank" rel="noopener"><i
-                        class="fab fa-tiktok"></i> @drip_luxury_502</a>
-            </div>
+      <aside class="hero-card" aria-label="Productos destacados">
+        <div class="count">DESTACADO · <span id="counter">1 / 5</span></div>
+        <div class="frame" id="frame"><img id="slide" src="perfumes4.jpeg" alt="Perfumes árabes y decants"></div>
+        <h3 id="slideTitle">Perfumes Árabes &amp; Decants</h3>
+        <small id="slideText">Perfumes 100% originales. Frascos y muestras de 5 y 10 ml.</small>
+        <div class="controls">
+          <button class="arrow" id="prev" aria-label="Imagen anterior">‹</button>
+          <div class="dots" id="dots"></div>
+          <button class="arrow" id="next" aria-label="Imagen siguiente">›</button>
         </div>
-        <div class="container copy">© 2026 Drip Luxury · Guatemala · Todos los derechos reservados.</div>
-    </footer>
+      </aside>
+    </div>
 
-    <a class="wa" href="https://wa.me/50257255468?text=Hola%20Drip%20Luxury%2C%20quisiera%20informaci%C3%B3n."
-        target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ¿Te ayudamos?</a>
-    <button class="top" id="top" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></button>
+    <div class="trust">
+      <span><i class="fas fa-box"></i>Envíos rápidos en toda Guatemala</span>
+      <span><i class="fas fa-flask"></i>Perfumes y gorras 100% originales</span>
+      <span><i class="fab fa-whatsapp"></i>Atención y pedidos directos por WhatsApp</span>
+    </div>
+  </div>
+</section>
 
-    <script>
-        const $ = id => document.getElementById(id);
+<div class="marquee" aria-hidden="true"><div><span>Perfumes 100% originales ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era 100% originales ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala ✦</span><span>Perfumes 100% originales ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era 100% originales ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala ✦</span><span>Perfumes 100% originales ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era 100% originales ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala ✦</span><span>Perfumes 100% originales ✦</span><span>Decants 5 y 10 ml ✦</span><span>Gorras New Era 100% originales ✦</span><span>Hoodies ✦</span><span>Accesorios biker ✦</span><span>Envíos a toda Guatemala ✦</span></div></div>
 
-        // Carrusel
-        const slides = [
-            ["perfumes4.jpeg", "Perfumes Árabes & Decants", "Fragancias con personalidad, estela y carácter. Frascos y muestras de 5 y 10 ml."],
-            ["camisa1.jpeg", "Camisas y playeras", "Personaliza tus prendas y expresa tu estilo."],
-            ["gorra2.jpeg", "Gorras New Era", "Gorras New Era 100% auténticas para elevar tu estilo."],
-            ["hoddie3.jpeg", "Hoodies", "Personaliza tus hoodies a tu manera."],
-            ["biker5.jpeg", "Accesorios biker", "Complementos para tu estilo sobre ruedas."]
-        ];
-        let current = 0, timer;
+<!-- NOSOTROS -->
+<section id="nosotros" class="alt">
+  <div class="container">
+    <div class="about">
+      <div>
+        <span class="pill">Quiénes somos · Nuestra historia</span>
+        <h2>Elegancia con sello propio. <span>Autenticidad garantizada.</span></h2>
+        <p class="intro">En Drip Luxury no solo vendemos productos; seleccionamos piezas que marcan la diferencia. Nacimos en Guatemala para acercarte lo mejor del streetwear urbano, accesorios biker y perfumería árabe de alta gama, tanto en perfumes completos como en decants de 5 ml y 10 ml medidos con total exactitud. Curamos cada detalle para quienes buscan destacar sin complicaciones.</p>
+        <blockquote>“No se trata de lo que vistes, sino de la presencia que dejas.”</blockquote>
+        <div class="actions">
+          <a class="btn gold" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener">Explorar catálogo</a>
+          <a class="btn" href="https://wa.me/50257255468" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
 
-        slides.forEach((s, i) => {
-            new Image().src = s[0];
-            const dot = document.createElement("button");
-            dot.setAttribute("aria-label", "Ver " + s[1]);
-            dot.onclick = () => { show(i); play(); };
-            $("dots").appendChild(dot);
-        });
+    <div class="three">
+      <div class="box"><i class="fas fa-award"></i><h3>100% Original</h3><p>Perfumes árabes y gorras 100% originales y prendas inspeccionadas una por una.</p></div>
+      <div class="box"><i class="fas fa-eye-dropper"></i><h3>Decants de 5 ml y 10 ml</h3><p>Muestras exactas extraídas con precisión directo de frascos legítimos para que pruebes sin gastar de más.</p></div>
+      <div class="box"><i class="fas fa-box"></i><h3>Envíos en Guatemala</h3><p>Coordinación directa y transparente por WhatsApp, con entrega segura en todo el país.</p></div>
+    </div>
+  </div>
+</section>
 
-        function show(i) {
-            current = (i + slides.length) % slides.length;
-            const [src, title, text] = slides[current];
-            $("slide").src = src;
-            $("slide").alt = title;
-            $("slide").classList.remove("zoom");
-            void $("slide").offsetWidth;
-            $("slide").classList.add("zoom");
-            $("slideTitle").textContent = title;
-            $("slideText").textContent = text;
-            $("counter").textContent = `${current + 1} / ${slides.length}`;
-            [...$("dots").children].forEach((d, n) => d.classList.toggle("active", n === current));
-        }
-        const stop = () => clearInterval(timer);
-        const play = () => { stop(); timer = setInterval(() => show(current + 1), 6000); };
+<!-- CATEGORÍAS -->
+<section id="categorias">
+  <div class="container">
+    <span class="pill">Qué ofrecemos</span>
+    <h2>Todo para tu estilo</h2>
+    <p class="intro">Ropa, Gorras New Era, perfumes y accesorios biker en un solo lugar. Descubre las piezas que mejor van contigo.</p>
+    <div class="cats">
+      <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img src="camisa1.jpeg" alt="Camisas y playeras"><div><h3>Camisas y playeras</h3><p>Personaliza tus prendas con diseños que reflejen tu identidad.</p><b>Ver colección ↗</b></div></a>
+      <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img src="gorra2.jpeg" alt="Gorras New Era"><div><h3>Gorras New Era</h3><p>Gorras New Era 100% originales para elevar tu estilo.</p><b>Ver colección ↗</b></div></a>
+      <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img src="hoddie3.jpeg" alt="Hoodies"><div><h3>Hoodies</h3><p>Personaliza tus hoodies y crea un estilo propio.</p><b>Ver colección ↗</b></div></a>
+      <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img src="perfumes4.jpeg" alt="Perfumes árabes"><div><h3>Perfumes árabes</h3><p>Perfumes árabes 100% originales, con personalidad y carácter.</p><b>Ver colección ↗</b></div></a>
+      <a class="cat" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener"><img src="biker5.jpeg" alt="Accesorios biker"><div><h3>Accesorios biker</h3><p>Complementos para quienes viven el estilo sobre ruedas.</p><b>Ver colección ↗</b></div></a>
+    </div>
+  </div>
+</section>
 
-        $("prev").onclick = () => { show(current - 1); play(); };
-        $("next").onclick = () => { show(current + 1); play(); };
-        $("frame").onmouseenter = stop;
-        $("frame").onmouseleave = play;
+<!-- GARANTÍA -->
+<section id="garantia" class="alt">
+  <div class="container">
+    <span class="pill">Garantía · Respaldo real</span>
+    <h2><span style="color:var(--text)">Autenticidad verificada.</span></h2>
+    <p class="intro">Fragancias árabes originales, decants de 5 ml y 10 ml medidos con precisión y coordinación directa para tus entregas en Guatemala.</p>
+    <div class="three">
+      <div class="box"><i class="fas fa-award"></i><h3>Origen y autenticidad</h3><p>Trabajamos solo con piezas originales importadas: perfumes árabes legítimos, gorras New Era con sellos de autenticidad y ropa urbana seleccionada.</p><span class="tag">100% Genuino</span></div>
+      <div class="box"><i class="fas fa-eye-dropper"></i><h3>Decants medidos</h3><p>Muestras exactas de 5 ml y 10 ml extraídas con higiene directo de botellas oficiales. Lo que pides es lo que recibes, medido al mililitro.</p><span class="tag">Precisión garantizada</span></div>
+      <div class="box"><i class="fas fa-box-open"></i><h3>Envíos y cambios claros</h3><p>Coordinación directa por WhatsApp. Revisión de tu producto al recibir y respaldo total ante cualquier inconveniente en tu pedido.</p><span class="tag">Garantía DL</span></div>
+    </div>
+    <div class="cta">
+      <span>Tu compra está respaldada de principio a fin.</span>
+      <a class="btn gold" href="https://wa.me/50257255468" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Hablar por WhatsApp</a>
+      <a class="btn" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener">Ver catálogo</a>
+    </div>
+  </div>
+</section>
 
-        let startX = 0;
-        $("frame").addEventListener("touchstart", e => { startX = e.changedTouches[0].clientX; stop(); }, { passive: true });
-        $("frame").addEventListener("touchend", e => {
-            const diff = e.changedTouches[0].clientX - startX;
-            if (Math.abs(diff) > 40) show(current + (diff < 0 ? 1 : -1));
-            play();
-        }, { passive: true });
-        show(0);
-        play();
+<!-- FRASES -->
+<section>
+  <div class="container review">
+    <p id="quote">Descubre el estilo que mejor representa tu personalidad con Drip Luxury.</p>
+    <div><button class="arrow" id="prevQ" aria-label="Frase anterior">‹</button><button class="arrow" id="nextQ" aria-label="Frase siguiente">›</button></div>
+  </div>
+</section>
 
-        // Frases
-        const quotes = [
-            "Descubre el estilo que mejor representa tu personalidad con Drip Luxury.",
-            "Personaliza tus prendas y crea un estilo que sea completamente tuyo.",
-            "Encuentra gorras New Era, perfumes árabes y accesorios biker para complementar tu estilo."
-        ];
-        let q = 0;
-        const quote = step => { q = (q + step + quotes.length) % quotes.length; $("quote").textContent = quotes[q]; };
-        $("prevQ").onclick = () => quote(-1);
-        $("nextQ").onclick = () => quote(1);
+<!-- PREGUNTAS -->
+<section id="preguntas" class="alt">
+  <div class="container">
+    <span class="pill">Resolvemos tus dudas</span>
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Qué productos venden?</summary><p>Camisas y hoodies personalizables, gorras New Era, perfumes árabes, decants y accesorios biker.</p></details>
+      <details><summary>¿Puedo personalizar camisas y hoodies?</summary><p>¡Sí! Consulta con nosotros las opciones disponibles para tus prendas.</p></details>
+      <details><summary>¿Los perfumes y las gorras son originales?</summary><p>Sí, los perfumes árabes y las gorras New Era son 100% originales. Escríbenos para consultar disponibilidad.</p></details>
+      <details><summary>¿Dónde puedo comprar?</summary><p>En nuestra tienda online. Para perfumes, accesorios u otras consultas, escríbenos por WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
 
-        // Formulario a WhatsApp
-        $("form").addEventListener("submit", e => {
-            e.preventDefault();
-            const text = `Hola Drip Luxury. Mi nombre es ${$("name").value.trim()}. Mi teléfono es ${$("tel").value.trim()}.\n\nConsulta: ${$("msg").value.trim()}`;
-            window.location.href = "https://wa.me/50257255468?text=" + encodeURIComponent(text);
-        });
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container contact">
+    <div>
+      <span class="pill">Contacto directo</span>
+      <h2>¿Buscas algo especial?</h2>
+      <p class="intro">¿Quieres personalizar una camisa o hoodie? ¿Buscas una gorra New Era, un perfume árabe o un accesorio biker? Escríbenos y te ayudaremos.</p>
+      <a class="phone" href="tel:+50257255468">+502 5725-5468</a>
+      <div class="actions"><a class="btn" href="https://luxuryappdl.github.io/DLuxury/" target="_blank" rel="noopener">Entrar a la tienda ↗</a></div>
+    </div>
+    <form id="form">
+      <label>Tu nombre<input id="name" placeholder="¿Cómo te llamas?" autocomplete="name" required></label>
+      <label>Tu teléfono<input id="tel" type="tel" placeholder="Tu número de contacto" autocomplete="tel" required></label>
+      <label>¿Qué producto buscas?<textarea id="msg" rows="4" placeholder="Cuéntanos qué camisa, hoodie, gorra, perfume o accesorio te interesa." required></textarea></label>
+      <button class="btn gold" type="submit"><i class="fab fa-whatsapp"></i> Enviar por WhatsApp</button>
+      <small class="muted">Tu consulta se abrirá en WhatsApp para que puedas enviarla.</small>
+    </form>
+  </div>
+</section>
+</main>
 
-        // Volver arriba
-        $("top").onclick = () => window.scrollTo({ top: 0 });
-        window.addEventListener("scroll", () => { $("top").style.display = window.scrollY > 500 ? "block" : "none"; }, { passive: true });
+<footer>
+  <div class="container foot">
+    <div><h3>DRIP LUXURY</h3><p>Viste tu estilo. Marca la diferencia. Prendas personalizables, gorras New Era, perfumes árabes y accesorios biker.</p></div>
+    <div><h3>Contacto</h3><p><i class="fas fa-location-dot"></i> Guatemala</p><a href="tel:+50257255468"><i class="fas fa-phone"></i> +502 5725-5468</a><a href="https://wa.me/50257255468" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>
+    <div><h3>Explora</h3><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#categorias">Categorías</a><a href="#garantia">Garantía</a><a href="#contacto">Contacto</a></div>
+    <div><h3>Redes sociales</h3><a href="https://www.instagram.com/dripluxury502/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @dripluxury502</a><a href="https://www.tiktok.com/@drip_luxury_502" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> @drip_luxury_502</a></div>
+  </div>
+  <div class="container copy">© 2026 Drip Luxury · Guatemala · Todos los derechos reservados.</div>
+</footer>
 
-        // Aparición al hacer scroll
-        const watcher = new IntersectionObserver(entries => entries.forEach(e => {
-            if (!e.isIntersecting) return;
-            e.target.classList.add("in");
-            watcher.unobserve(e.target);
-        }), { threshold: 0.15 });
-        document.querySelectorAll(".about > *, .box, .cat, #categorias h2, #garantia h2, .cta, .review, details, .contact").forEach(el => {
-            el.style.setProperty("--d", ([...el.parentElement.children].indexOf(el) % 6) * 0.1 + "s");
-            el.classList.add("reveal");
-            watcher.observe(el);
-        });
+<a class="wa" href="https://wa.me/50257255468?text=Hola%20Drip%20Luxury%2C%20quisiera%20informaci%C3%B3n." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> ¿Te ayudamos?</a>
+<button class="top" id="top" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></button>
 
-        // Barra de progreso
-        window.addEventListener("scroll", () => {
-            const max = document.documentElement.scrollHeight - innerHeight;
-            $("progress").style.transform = `scaleX(${max ? scrollY / max : 0})`;
-        }, { passive: true });
+<script>
+const $ = id => document.getElementById(id);
 
-        // Inclinación 3D con el mouse
-        if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-            document.querySelectorAll(".box, .cat").forEach(card => {
-                card.addEventListener("mousemove", e => {
-                    const r = card.getBoundingClientRect();
-                    const x = (e.clientX - r.left) / r.width - 0.5;
-                    const y = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = `perspective(700px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-6px)`;
-                });
-                card.addEventListener("mouseleave", () => card.style.transform = "");
-            });
-        }
-    </script>
+// Carrusel
+const slides = [
+  ["perfumes4.jpeg", "Perfumes Árabes & Decants", "Perfumes 100% originales. Frascos y muestras de 5 y 10 ml."],
+  ["camisa1.jpeg", "Camisas y playeras", "Personaliza tus prendas y expresa tu estilo."],
+  ["gorra2.jpeg", "Gorras New Era", "Gorras New Era 100% originales para elevar tu estilo."],
+  ["hoddie3.jpeg", "Hoodies", "Personaliza tus hoodies a tu manera."],
+  ["biker5.jpeg", "Accesorios biker", "Complementos para tu estilo sobre ruedas."]
+];
+let current = 0, timer;
+
+slides.forEach((s, i) => {
+  new Image().src = s[0];
+  const dot = document.createElement("button");
+  dot.setAttribute("aria-label", "Ver " + s[1]);
+  dot.onclick = () => { show(i); play(); };
+  $("dots").appendChild(dot);
+});
+
+function show(i) {
+  current = (i + slides.length) % slides.length;
+  const [src, title, text] = slides[current];
+  $("slide").src = src;
+  $("slide").alt = title;
+  $("slide").classList.remove("zoom");
+  void $("slide").offsetWidth;
+  $("slide").classList.add("zoom");
+  $("slideTitle").textContent = title;
+  $("slideText").textContent = text;
+  $("counter").textContent = `${current + 1} / ${slides.length}`;
+  [...$("dots").children].forEach((d, n) => d.classList.toggle("active", n === current));
+}
+const stop = () => clearInterval(timer);
+const play = () => { stop(); timer = setInterval(() => show(current + 1), 6000); };
+
+$("prev").onclick = () => { show(current - 1); play(); };
+$("next").onclick = () => { show(current + 1); play(); };
+$("frame").onmouseenter = stop;
+$("frame").onmouseleave = play;
+
+let startX = 0;
+$("frame").addEventListener("touchstart", e => { startX = e.changedTouches[0].clientX; stop(); }, { passive: true });
+$("frame").addEventListener("touchend", e => {
+  const diff = e.changedTouches[0].clientX - startX;
+  if (Math.abs(diff) > 40) show(current + (diff < 0 ? 1 : -1));
+  play();
+}, { passive: true });
+show(0);
+play();
+
+// Frases
+const quotes = [
+  "Descubre el estilo que mejor representa tu personalidad con Drip Luxury.",
+  "Personaliza tus prendas y crea un estilo que sea completamente tuyo.",
+  "Encuentra gorras New Era, perfumes árabes y accesorios biker para complementar tu estilo."
+];
+let q = 0;
+const quote = step => { q = (q + step + quotes.length) % quotes.length; $("quote").textContent = quotes[q]; };
+$("prevQ").onclick = () => quote(-1);
+$("nextQ").onclick = () => quote(1);
+
+// Formulario a WhatsApp
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = `Hola Drip Luxury. Mi nombre es ${$("name").value.trim()}. Mi teléfono es ${$("tel").value.trim()}.\n\nConsulta: ${$("msg").value.trim()}`;
+  window.location.href = "https://wa.me/50257255468?text=" + encodeURIComponent(text);
+});
+
+// Volver arriba
+$("top").onclick = () => window.scrollTo({ top: 0 });
+window.addEventListener("scroll", () => { $("top").style.display = window.scrollY > 500 ? "block" : "none"; }, { passive: true });
+
+// Aparición al hacer scroll
+const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  watcher.unobserve(e.target);
+}), { threshold: 0.15 });
+document.querySelectorAll(".about > *, .box, .cat, #categorias h2, #garantia h2, .cta, .review, details, .contact").forEach(el => {
+  el.style.setProperty("--d", ([...el.parentElement.children].indexOf(el) % 6) * 0.1 + "s");
+  el.classList.add("reveal");
+  watcher.observe(el);
+});
+
+// Barra de progreso
+window.addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.transform = `scaleX(${max ? scrollY / max : 0})`;
+}, { passive: true });
+
+// Inclinación 3D con el mouse
+if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+  document.querySelectorAll(".box, .cat").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-6px)`;
+    });
+    card.addEventListener("mouseleave", () => card.style.transform = "");
+  });
+}
+</script>
 </body>
-
 </html>
